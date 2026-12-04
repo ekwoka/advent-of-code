@@ -26,7 +26,7 @@ const day = (
   problemArgs.find((arg) => arg.length <= 2) ?? nextDay.toString()
 ).padStart(2, '0');
 
-if (day === '26') {
+if (day === '26' || ((year === '2025' || year === '2026') && day === '13')) {
   console.error(`You've already completed every problem in ${year}`);
   process.exit(1);
 }

@@ -170,7 +170,8 @@ export type Year =
   | 2022
   | 2023
   | 2024
-  | 2025;
+  | 2025
+  | 2026;
 
 export type Day =
   | 1

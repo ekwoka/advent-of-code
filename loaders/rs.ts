@@ -67,6 +67,9 @@ class RustLoader {
         'web',
         ...(process.env.RS_DEV === 'true' ? ['--dev'] : ['--release']),
         this.cargoDir,
+        '--',
+        '-Z',
+        'build-std=std,panic_abort'
       ],
       {
         stdio: ['ignore', 'inherit', 'inherit'],
@@ -203,5 +206,11 @@ wasm-opt = ['-O4','--precompute','-n','--vacuum']
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(wasm_bindgen_unstable_test_coverage)'] }
+
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=-zstack-size=16777216"] # 16 MB stack
+
+[unstable]
+build-std = ["std", "panic_abort"]
 `;
 };
