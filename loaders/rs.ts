@@ -169,9 +169,9 @@ const makeCargoToml = (
   commentLines.takeWhile((line) => !line.includes('```cargo')).collect();
   let dependencies = `[dependencies]
 console_error_panic_hook = "0.1.7"
-regex = "1.12.2"
-wasm-bindgen = "0.2.106"
-web-sys = { version = "0.3.83", features = ["console"] }
+regex = "1.13.2"
+wasm-bindgen = "0.2.130"
+web-sys = { version = "0.3.107", features = ["console"] }
 `;
   if (commentLines.next().value?.includes('[dependencies]'))
     dependencies += commentLines
