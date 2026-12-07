@@ -4,8 +4,8 @@
   ],
   "compilerOptions": {
     "types": [
-      "vitest/globals",
-      "bun-types",
+      "bun",
+      "bun-types/test-globals",
       "@ekwoka/rust-ts/prelude"
     ],
     "noEmit": true,
