@@ -32,30 +32,27 @@ pub fn part_one(input: &str) -> usize {
         .0;
     grid[0][0] = *start;
     let mut visited = HashSet::from([*start]);
-    for (i, id) in all_connections.get(start).unwrap().iter().enumerate() {
-        let mut marker = 1;
-        let mut current = id;
-        while marker < (if i == 0 { width } else { height }) {
-            visited.insert(*current);
-            if i == 0 {
+    {
+        if let Some(id) = all_connections.get(start).unwrap().iter().nth(0) {
+            let mut marker = 1;
+            let mut current = id;
+            while marker < width {
+                visited.insert(*current);
                 grid[0][marker] = *current;
-            } else {
-                grid[marker][0] = *current;
+                marker += 1;
+                let next = all_connections
+                    .get(current)
+                    .unwrap()
+                    .iter()
+                    .filter(|id| !visited.contains(id))
+                    .find(|id| all_connections.get(id).unwrap().len() < 4)
+                    .unwrap();
+                current = next;
             }
-            marker += 1;
-
-            let next = all_connections
-                .get(current)
-                .unwrap()
-                .iter()
-                .filter(|id| !visited.contains(id))
-                .find(|id| all_connections.get(id).unwrap().len() < 4)
-                .unwrap();
-            current = next;
         }
-    }
+    };
     for y in 0..height - 1 {
-        for x in 1..width {
+        for x in 0..width {
             let id = grid[y][x];
             let below = all_connections
                 .get(&id)
@@ -95,34 +92,31 @@ pub fn part_two(input: &str) -> String {
 
     grid[0][0] = *start;
     let mut visited = HashSet::from([*start]);
-    for (i, id) in all_connections.get(start).unwrap().iter().enumerate() {
-        let mut marker = 1;
-        let mut current = id;
-        while marker < width {
-            visited.insert(*current);
-            if i == 0 {
+    {
+        if let Some(id) = all_connections.get(start).unwrap().iter().nth(0) {
+            let mut marker = 1;
+            let mut current = id;
+            while marker < width {
+                visited.insert(*current);
                 grid[0][marker] = *current;
-            } else {
-                grid[marker][0] = *current;
+                marker += 1;
+                let next = all_connections
+                    .get(current)
+                    .unwrap()
+                    .iter()
+                    .filter(|id| !visited.contains(id))
+                    .find(|id| all_connections.get(id).unwrap().len() < 4)
+                    .unwrap();
+                current = next;
             }
-            marker += 1;
-
-            let next = all_connections
-                .get(current)
-                .unwrap()
-                .iter()
-                .filter(|id| !visited.contains(id))
-                .find(|id| all_connections.get(id).unwrap().len() < 4)
-                .unwrap();
-            current = next;
         }
-    }
+    };
     let mut one: Option<(usize, usize)> = None;
     let mut two: Option<(usize, usize)> = None;
     let mut three: Option<(usize, usize)> = None;
     let mut target: Option<(usize, usize)> = None;
     for y in 0..width - 1 {
-        for x in 1..width {
+        for x in 0..width {
             let id = grid[y][x];
             if id == 1 {
                 let _ = one.insert((y, x));
